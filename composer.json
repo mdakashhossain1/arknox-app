@@ -1,0 +1,51 @@
+{
+    "name": "arknox/arknox",
+    "type": "project",
+    "description": "The skeleton application for the Arknox Framework.",
+    "keywords": [
+        "arknox",
+        "framework",
+        "php"
+    ],
+    "license": "MIT",
+    "require": {
+        "php": "^8.2",
+        "arknox/framework": "^12.75"
+    },
+    "require-dev": {
+        "fakerphp/faker": "^1.24",
+        "mockery/mockery": "^1.6.10",
+        "phpunit/phpunit": "^10.5.35"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/",
+            "Database\\Factories\\": "database/factories/",
+            "Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "scripts": {
+        "post-autoload-dump": [
+            "Arknox\\Foundation\\ComposerScripts::postAutoloadDump",
+            "@php arknox package:discover --ansi"
+        ],
+        "post-root-package-install": [
+            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""
+        ],
+        "post-create-project-cmd": [
+            "@php arknox key:generate --ansi",
+            "@php -r \"file_exists('database/database.sqlite') || touch('database/database.sqlite');\"",
+            "@php arknox migrate --graceful --ansi"
+        ]
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "preferred-install": "dist",
+        "sort-packages": true,
+        "allow-plugins": {
+            "php-http/discovery": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
